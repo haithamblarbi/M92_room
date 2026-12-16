@@ -1,0 +1,334 @@
+/* ===== صقل التصميم V32: الرئيسية والبطاقات وشاشة اللعبة ===== */
+:root{--ease:cubic-bezier(.2,1.6,.4,1);--glow:color-mix(in srgb,var(--accent) 26%,transparent)}
+body{background:radial-gradient(900px 420px at 85% -80px,color-mix(in srgb,var(--accent) 11%,transparent),transparent 70%),radial-gradient(700px 380px at 5% 30%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.primary-btn,.host-button{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -10px var(--accent);transition:translate .3s var(--ease),box-shadow .2s,filter .2s}
+.primary-btn:hover:not(:disabled){translate:0 -2px;filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 30px -10px var(--accent)}
+.primary-btn:active:not(:disabled){translate:0 1px}
+.outline-btn,.secondary-btn{transition:border-color .2s,background-color .2s,translate .3s var(--ease)}.outline-btn:hover:not(:disabled){translate:0 -1px}
+
+/* ---------- الرئيسية ---------- */
+.home{gap:28px;padding-top:30px}
+.home-head{align-items:flex-start;gap:18px}
+.home-title{display:grid;gap:8px;max-width:640px}
+.home-kicker{display:inline-flex;align-items:center;gap:8px;width:max-content;font-size:12px;font-weight:700;color:var(--accent-text);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:999px;padding:3px 14px}
+.home-kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--glow);animation:beat 2s infinite}
+.home-head h1{font-size:clamp(28px,4.2vw,50px);line-height:1.15;letter-spacing:-.01em}
+.home-title p{color:var(--dim);font-size:15px}
+.deck-screen{padding:16px;border-radius:34px;background:radial-gradient(circle at 82% 10%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 55%),radial-gradient(circle at 10% 100%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 50%),var(--card);box-shadow:inset 0 1px 0 var(--sheen),0 40px 70px -44px var(--accent)}
+.screen-art{border-radius:24px;box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px -24px var(--shadow)}
+.deck-info h2{letter-spacing:-.01em}
+.deck-queue button{border-radius:20px;padding:9px 12px}
+.deck-queue button:hover{translate:-3px 0}
+.pulse-card{border-radius:24px;padding:18px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 4%,var(--card)),var(--card))}
+.pulse-card h2{font-size:16px}.pulse-card>p{padding:14px;border:1px dashed var(--line2);border-radius:14px;line-height:1.8;text-align:center}
+.library{gap:16px;padding-top:20px}
+.library-bar h2{font-size:30px}
+.library-bar h2 small{background:var(--well);border:1px solid var(--line);border-radius:999px;padding:2px 12px;vertical-align:middle;margin-inline-start:8px}
+
+/* ---------- بطاقات الألعاب ---------- */
+.games-grid{gap:18px;grid-auto-flow:dense}
+.game-card{position:relative;border-radius:26px;padding:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 5%,var(--card)),var(--card) 60%);box-shadow:inset 0 1px 0 var(--sheen),0 18px 36px -26px var(--shadow);transition:border-color .25s,translate .45s var(--ease),box-shadow .3s}
+.game-card:hover,.game-card:focus-visible{translate:0 -6px;box-shadow:inset 0 1px 0 var(--sheen),0 30px 50px -26px var(--accent)}
+.card-stage{border-radius:18px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 16%,var(--well)),var(--well) 70%)}
+.card-stage::before{content:'';position:absolute;inset:0;z-index:0;background-image:radial-gradient(var(--line2) 1px,transparent 1.2px);background-size:16px 16px;opacity:.55;pointer-events:none;mask-image:radial-gradient(circle at 50% 50%,transparent 38%,#000 100%)}
+.card-stage svg,.card-cover{position:relative;z-index:1;transition:scale .5s var(--ease)}
+.game-card:hover .card-stage svg,.game-card:hover .card-cover{scale:1.05}
+.art-index{z-index:2;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 8px;top:10px}
+.card-play{position:absolute;z-index:3;width:max-content;display:flex;align-items:center;gap:7px;background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 16px;opacity:0;translate:0 10px;transition:opacity .25s,translate .4s var(--ease);box-shadow:0 10px 20px -8px var(--accent)}
+.game-card:hover .card-play,.game-card:focus-visible .card-play{opacity:1;translate:0 0}
+@media (hover:none){.card-play{display:none}}
+.card-body{padding:15px 10px 8px;gap:6px}
+.card-title{font-size:18px;font-weight:800}
+.tag{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent-text);font-weight:600}
+.card-sub{font-size:13px;line-height:1.65}
+.card-meta{padding-top:11px;margin-top:6px}
+.card-meta span{background:var(--well);border-radius:999px;padding:2px 10px}
+.is-list .card-meta span{background:none;padding:0}
+.is-list .game-card{padding:8px}.is-list .game-card:hover{translate:-4px 0}
+
+/* ---------- صفحة اللعبة ---------- */
+.stage-header{padding:12px 14px;border-radius:26px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card) 55%);box-shadow:inset 0 1px 0 var(--sheen),0 20px 40px -32px var(--accent)}
+.detail-icon{width:52px;height:52px;border-radius:17px;box-shadow:0 10px 22px -8px var(--accent)}
+.detail-copy h1{font-size:clamp(21px,2.6vw,30px);font-weight:800}
+.play-layout{gap:18px}
+.play-panel{position:relative;border-radius:28px;padding:clamp(16px,2.6vw,30px);background:radial-gradient(700px 260px at 50% -40px,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),var(--card);box-shadow:inset 0 1px 0 var(--sheen),0 30px 60px -44px var(--shadow)}
+.side-panel{border-radius:26px;padding:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 5%,var(--card)),var(--card) 45%)}
+.panel-heading h3{font-size:16px}.panel-heading{padding-bottom:14px}
+.setting-row{padding-block:7px;border-bottom:1px dashed var(--line)}.setting-row strong{font-weight:700}
+.progress,.fuse{height:8px}
+.bomb-core,.gq,.capital-scene,.stage-card{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--accent) 10%,var(--well)),var(--well) 70%);border:1px solid var(--line)}
+.tide{width:116px;height:116px;border-width:2px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line2));box-shadow:0 0 0 6px var(--glow),0 20px 40px -20px var(--accent)}
+.tide.urgent{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 30%,transparent)}
+.wordbattle-letters b,.tiles-row b{border-radius:16px;box-shadow:0 8px 16px -10px var(--shadow)}
+.person-avatar{width:34px;height:34px}
+.insights .goo-tabs{margin-bottom:14px}
+.insight-panel{border-radius:24px}
+.play-panel .actions .primary-btn,.play-panel .actions .big{min-height:48px;font-size:15px}
+.rail{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 5%,var(--card)),var(--card) 40%)}
+.rail-btn[aria-current="page"]{box-shadow:0 10px 22px -10px var(--accent)}
+
+@media (max-width:640px){
+  .home{gap:22px;padding-top:20px}.home-title p{font-size:13.5px}
+  .games-grid{gap:12px}.game-card{border-radius:22px}.library-bar h2{font-size:24px}
+  .play-panel{border-radius:22px}.side-panel{border-radius:22px}
+}
+@media (max-width:640px){.deck-screen{padding:10px;border-radius:26px}.screen-art.card-stage{aspect-ratio:16/8}.deck-info h2{font-size:30px}.home-head{gap:10px}.home-title p{display:none}}
+
+/* ---------- تكبير شاشة اللعبة ---------- */
+.game-detail{width:min(1640px,100%)}
+.game-detail .play-layout{grid-template-columns:minmax(0,1fr) 270px;gap:16px}
+.game-detail .play-panel{min-height:min(640px,calc(100dvh - 190px))}
+.game-detail .side-panel{padding:16px}
+@media (min-width:1200px){.game-detail .play-panel{zoom:1.14}.game-detail .play-panel .actions{zoom:1}}
+@media (min-width:1500px){.game-detail .play-panel{zoom:1.3}.game-detail .play-layout{grid-template-columns:minmax(0,1fr) 300px}}
+@media (min-width:1800px){.game-detail .play-panel{zoom:1.5}}
+/* وضع البث: المشهد يملأ الشاشة، واللوحة الجانبية أضيق */
+.broadcast-mode{width:min(1900px,100%)}
+.broadcast-mode .play-layout{grid-template-columns:minmax(0,1fr) 230px}
+.broadcast-mode .play-panel{min-height:calc(100dvh - 120px);border-radius:24px}
+.broadcast-mode .side-panel{font-size:12px;padding:12px}
+@media (min-width:1200px){.broadcast-mode .play-panel{zoom:1.15}}
+@media (min-width:1500px) and (min-height:880px){.broadcast-mode .play-panel{zoom:1.3}}
+@media (min-width:1800px) and (min-height:1000px){.broadcast-mode .play-panel{zoom:1.45}}
+@media (max-width:900px){.game-detail .play-layout,.broadcast-mode .play-layout{grid-template-columns:minmax(0,1fr)}.game-detail .play-panel,.broadcast-mode .play-panel{zoom:1;min-height:0}}
+.num{unicode-bidi:isolate}
+
+/* ---------- الشريط الجانبي V34 ---------- */
+.app-shell{grid-template-columns:92px minmax(0,1fr);direction:ltr}.app-shell>*{direction:rtl}
+.rail{padding:10px 6px;gap:4px}
+.rail-btn{font-size:11px;padding:7px 2px}
+.rail-game{width:100%;height:auto;min-height:52px;padding:6px 2px;gap:2px;grid-auto-flow:row;justify-items:center;align-content:center;font-size:10.5px;line-height:1.25;border-radius:14px}
+.rail-game span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:2px}
+.rail-game[aria-current="page"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.rail-btn.is-live{background:var(--bad);color:#fff}
+.rail-game::after{display:none!important}
+.rail-theme{position:relative;width:100%}
+.theme-pop{position:fixed;inset-inline-start:auto;left:100px;bottom:70px;z-index:60;display:grid;gap:4px;min-width:170px;padding:8px;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 24px 50px -16px #000}
+.theme-pop button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--ink);text-align:start}
+.theme-pop button:hover{background:var(--well)}.theme-pop button.on{outline:2px solid var(--accent)}
+.theme-pop i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);flex:none}
+.auto-pill{position:fixed;z-index:70;top:12px;inset-inline-start:50%;translate:50% 0;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:var(--card);border:1px solid var(--accent);border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 14px 30px -14px var(--accent)}
+:root[dir="rtl"] .auto-pill,.auto-pill{inset-inline-start:auto;left:50%;translate:-50% 0}
+.auto-pill b{font-variant-numeric:tabular-nums;color:var(--dim);font-weight:600}
+.auto-pill button{display:flex;align-items:center;gap:5px;background:var(--bad);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700}
+.m92-broadcast .auto-pill{opacity:.25;transition:opacity .2s}.m92-broadcast .auto-pill:hover{opacity:1}
+@media (max-width:900px){
+  .rail{flex-wrap:wrap;justify-content:space-around;gap:2px 4px;padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+  .rail-games{order:-1;flex:1 0 100%;padding:2px 4px;border:0;border-bottom:1px solid var(--line)}
+  .rail-game{width:auto;min-width:64px;min-height:0;padding:4px 6px}
+  .rail-btn{width:60px;padding-block:3px}
+  .rail-theme{width:auto}
+  .theme-pop{left:12px;bottom:112px}
+  .app-body{padding-bottom:128px}
+  .play-panel .actions{bottom:calc(122px + env(safe-area-inset-bottom))!important}
+  .save-toast{bottom:136px}
+  .app-shell{grid-template-columns:minmax(0,1fr)}
+  .auto-pill{font-size:12px}
+}
+
+/* ---------- زر «العب الآن» على الجهة اليسرى فلا يغطي الصورة ---------- */
+.card-play{inset:auto;inset-inline-end:14px;bottom:12px;margin:0;translate:6px 0;z-index:3}
+.game-card:hover .card-arrow{opacity:0}
+.game-card .card-arrow{transition:opacity .2s}
+
+/* ===== V37: brand + footer ===== */
+.brand{display:flex;align-items:center;gap:11px;font-family:system-ui,sans-serif;font-weight:800;letter-spacing:.05em;direction:ltr}
+.brand-lg{font-size:30px}
+.brand-md{font-size:18px}
+.shine{background:linear-gradient(100deg,var(--accent-text) 20%,#fff 45%,var(--accent-text) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{from{background-position:200% 0}to{background-position:-20% 0}}
+.footer{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:center;width:min(1176px,calc(100% - 32px));margin:72px auto 0;padding:38px 0 30px;border:0;text-align:center}
+
+@keyframes beam{0%,100%{background-position:0 0;opacity:.35}50%{background-position:100% 0;opacity:1}}
+.footer .powered{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;color:var(--text);opacity:.9;direction:ltr}
+.footer .powered svg{color:var(--accent-text);animation:botbob 2.6s ease-in-out infinite}
+.footer .powered b{color:var(--accent-text);letter-spacing:.04em}
+@keyframes botbob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.footer .version{color:var(--dim);font-size:12px;padding:3px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+
+/* ===== V37: rules modal / autoplay dialogs ===== */
+.rules-backdrop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(3,6,12,.72);backdrop-filter:blur(6px);animation:rfade .25s ease}
+@keyframes rfade{from{opacity:0}to{opacity:1}}
+.rules-modal{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:28px 24px 22px;border-radius:22px;background:var(--card,#111827);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.55);text-align:center;animation:rpop .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rpop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.rules-modal h2{margin:0;font-size:22px}.rules-modal h3{margin:6px 0 0;font-size:13px;color:var(--dim);text-align:start}
+.rules-icon{align-self:center;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:#04110d;background:linear-gradient(135deg,var(--accent),#7af5d6)}
+.rules-x{position:absolute;top:12px;inset-inline-start:12px}
+.rules-desc{margin:0;color:var(--dim);line-height:1.8}
+.rules-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px;text-align:start}
+.rules-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);line-height:1.7}
+.rules-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#04110d;font-weight:800;font-size:13px}
+.opt-seg{display:flex;flex-wrap:wrap;gap:6px;background:none;border:0;padding:0;box-shadow:none}
+.opt-seg button,.auto-games button{padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;font:inherit;font-size:13px}
+.opt-seg button.on,.auto-games button.on{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:var(--accent-text)}
+.auto-games{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto}
+.auto-games button{display:flex;align-items:center;gap:6px}
+.auto-top{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.auto-top li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06)}
+.auto-top li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#04110d;font-weight:800}
+.auto-top li b{flex:1;text-align:start}.auto-top li.place-1{border:1px solid gold}
+.auto-note{margin:0;font-size:12.5px;color:var(--dim)}
+.auto-pill b{margin-inline:8px;font-variant-numeric:tabular-nums}
+
+/* ===== V37: celebration ===== */
+.celebrate{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(0,0,0,.78));animation:rfade .3s ease;cursor:pointer}
+.cel-rays{position:absolute;width:min(900px,160vmin);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--accent) 26%,transparent) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 68%);mask:radial-gradient(circle,#000 8%,transparent 68%);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cel-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 44px;text-align:center;animation:rpop .6s cubic-bezier(.2,1.4,.4,1)}
+.cel-ring{position:absolute;top:30px;width:150px;height:150px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ring 2s ease-out infinite}
+.cel-ring.r2{animation-delay:1s}
+@keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.cel-crown{color:gold;animation:crown .8s cubic-bezier(.3,1.6,.5,1) both .2s;filter:drop-shadow(0 0 12px gold)}
+@keyframes crown{from{transform:translateY(-60px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.cel-avatar,.cel-trophy{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#7af5d6);color:#04110d;font-size:44px;font-weight:900;box-shadow:0 0 50px color-mix(in srgb,var(--accent) 60%,transparent)}
+.cel-card small{letter-spacing:.2em;color:var(--accent-text);font-size:14px}
+.cel-card h2,.cel-card strong{margin:0;font-size:clamp(30px,7vw,56px);text-shadow:0 0 30px color-mix(in srgb,var(--accent) 70%,transparent);animation:namepop .7s cubic-bezier(.2,1.5,.4,1) both .35s}
+@keyframes namepop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.cel-card p{margin:0;color:#dfe8f5;max-width:420px}
+
+/* ===== V37: lock buttons ===== */
+.lock-ban{display:flex;align-items:center;gap:8px;justify-content:center}
+.alt-btn.discord{background:linear-gradient(135deg,#5865f2,#7983f5);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(88,101,242,.35)}
+.alt-btn.passkey{background:linear-gradient(135deg,#12b886,#28e0b0);border-color:transparent;color:#04110d;font-weight:700;box-shadow:0 8px 22px rgba(40,224,176,.28)}
+.alt-btn.discord small,.alt-btn.passkey small{color:inherit;opacity:.85}
+.alt-btn.discord:disabled,.alt-btn.passkey:disabled{opacity:.62;filter:saturate(.8)}
+@media (prefers-reduced-motion:reduce){.shine,.footer-beam,.footer .powered svg,.cel-rays,.cel-ring{animation:none}}
+
+/* ===== V37.1 ===== */
+.cel-word{font-style:normal;font-weight:900;font-size:clamp(26px,5vw,40px);padding:4px 26px;border-radius:99px;color:#04110d;background:linear-gradient(100deg,gold,#fff3b0,gold);background-size:200% 100%;animation:shine 2.2s linear infinite,namepop .6s cubic-bezier(.2,1.5,.4,1) both .15s;box-shadow:0 0 30px rgba(255,215,0,.5)}
+.cel-avatar{font-size:44px}
+
+@keyframes glowpulse{0%,100%{opacity:.35;scale:.85}50%{opacity:.9;scale:1.15}}
+
+@keyframes runner{from{left:0}to{left:calc(100% - 60px)}}
+.footer>*{position:relative}
+
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -4px}}
+
+.num-field{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.num-field input{width:84px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:center}
+.auto-pill .pause{background:rgba(255,255,255,.14)}
+@media (prefers-reduced-motion:reduce){.footer::before,.footer-beam::after,.footer .brand .logo-mark,.cel-word{animation:none}}
+
+/* ===== V37.3 ===== */
+.logo-mark{display:block;flex:none;height:34px;width:auto;aspect-ratio:2.76;overflow:visible}
+.brand .logo-mark{height:34px}
+.brand-lg .logo-mark{height:62px}
+.speed-ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--dim)}
+.speed-ctl .stepper{display:flex;align-items:center;gap:8px}
+.speed-ctl .stepper button{width:30px;height:30px;border-radius:10px;background:var(--well,rgba(255,255,255,.08));color:var(--ink,#fff);font-size:18px;line-height:1}
+.speed-ctl .stepper button:disabled{opacity:.35}
+.speed-ctl b{min-width:44px;text-align:center;color:var(--ink,#fff)}
+.rail-games{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);padding-bottom:20px}
+@media (min-width:821px) and (max-height:820px){
+  .rail{gap:2px;padding-block:8px}
+  .rail-btn{padding:5px 2px;font-size:10px}
+  .rail-btn svg{width:18px;height:18px}
+  .rail-game{min-height:44px}
+}
+@media (max-width:820px){.rail-games{-webkit-mask-image:none;mask-image:none;padding-bottom:2px}}
+.rail-sep{flex:none;align-self:stretch;width:auto;height:1px;margin:1px -6px;background:var(--line2)}
+@media (max-width:820px){.rail-sep{align-self:center;width:1px;height:26px;margin:0 2px}}
+
+/* V37.8: زر العب الآن بجانب الوقت في صف المعلومات (يحلّ محل السهم عند التمرير) */
+.card-meta{position:relative;transition:gap .2s}
+.card-meta .card-arrow{margin-inline-start:auto;flex:none}
+.card-meta .card-play{position:static;inset:auto;translate:none;margin:0 0 0 auto;display:flex;flex:none;align-items:center;gap:5px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;padding:5px 0;font-size:12px;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:999px;transition:max-width .25s,opacity .2s,padding .25s}
+.card-meta .card-play svg{width:13px;height:13px;flex:none}
+.game-card:hover .card-meta .card-play,.game-card:focus-visible .card-meta .card-play{max-width:96px;opacity:1;padding:5px 11px}
+.game-card:hover .card-meta,.game-card:focus-visible .card-meta{gap:6px}
+.game-card:hover .card-meta>span:not(.card-play){padding-inline:7px}
+.game-card:hover .card-meta .card-arrow,.game-card:focus-visible .card-meta .card-arrow{opacity:0;max-width:0;margin:0}
+@media (hover:none){.card-meta .card-play{display:none}}
+.card-meta>span{white-space:nowrap}
+.game-card:hover .card-meta>span:not(.card-play) svg,.game-card:focus-visible .card-meta>span:not(.card-play) svg{display:none}
+.game-card:hover .card-meta>span:not(.card-play){padding-inline:8px}
+
+/* V37.10: التوب ثابت تحت لوحة المضيف */
+.game-detail .play-layout>.play-panel{grid-row:1 / span 2}
+@media (min-width:901px){.game-detail .play-layout:has(.top-card){grid-template-rows:auto 1fr}}
+.top-card{grid-column:2;grid-row:2;align-self:start;display:grid;gap:8px;padding:16px;border-radius:26px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--card)),var(--card) 55%);border:1px solid var(--line)}
+.play-layout:not(:has(.side-panel))>.top-card{grid-row:1}
+.top-head{display:flex;align-items:center;gap:8px;color:var(--accent-text)}
+.top-head h3{margin:0;font-size:16px;color:var(--ink)}
+.top-head span{margin-inline-start:auto;font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}
+.top-card .leader-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--well)}
+.top-card .leader-row>span:first-child{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--soft);flex:none}
+.top-card .leader-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-card .leader-row strong{color:var(--accent-text)}
+.top-card .leader-row.place-1{box-shadow:inset 0 0 0 1px color-mix(in srgb,gold 60%,transparent)}
+.top-card .leader-row.place-1>span:first-child{background:gold;color:#1a1400}
+.top-card p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.7}
+@media (max-width:900px){.top-card{grid-column:1;grid-row:auto}.game-detail .play-layout>.play-panel{grid-row:auto}}
+
+/* V37.12 */
+.theme-dot{position:absolute;top:6px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.rail-theme .rail-btn{position:relative}
+.theme-pop{min-width:210px;padding:10px;gap:6px}
+.theme-pop .theme-title{margin:0 4px 4px;font-size:12px;color:var(--dim)}
+.theme-pop button{padding:9px 10px;border:1px solid transparent}
+.theme-pop button.on{outline:none;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.theme-pop .sw{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sw);color:#04110d;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line2);border:0}
+.theme-pop button span{flex:1}
+.theme-pop button em{font-style:normal;font-size:11px;color:var(--accent-text)}
+.cel-cheer{margin:0;font-size:clamp(20px,4vw,32px);font-weight:800;color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--accent) 70%,transparent);animation:namepop .7s cubic-bezier(.2,1.5,.4,1) both .75s}
+.cel-detail{color:#c9d6e6;max-width:420px}
+.cel-card p.cel-cheer{max-width:none}
+/* شارة التلقائي: أسفل الشاشة لا فوق ترويسة اللعبة */
+.auto-pill{top:auto;bottom:14px;inset-inline-start:auto;left:16px;translate:none;max-width:calc(100vw - 32px)}
+:root[dir="rtl"] .auto-pill,.auto-pill{left:16px;translate:none}
+@media (max-width:900px){.auto-pill{bottom:calc(84px + env(safe-area-inset-bottom));top:auto;left:50%;translate:-50% 0;flex-wrap:wrap;justify-content:center}}
+
+/* V37.12: نافذة التلقائي مضغوطة وتتسع في الشاشة */
+.rules-modal.auto-setup{width:min(600px,100%);max-height:92dvh;gap:6px;padding:18px 20px 0}
+.auto-setup h2{font-size:20px}.auto-setup .rules-icon{width:48px;height:48px;border-radius:15px}
+.auto-setup .rules-icon svg{width:24px;height:24px}
+.auto-setup .rules-desc{font-size:13px;line-height:1.6}
+.auto-setup h3{margin:8px 0 0}
+.auto-setup .num-field{margin-top:2px}
+.auto-setup>.primary-btn{position:sticky;bottom:0;margin:10px -20px 0;border-radius:0 0 22px 22px;min-height:52px}
+@media (max-height:760px){.auto-setup .rules-desc{display:none}}
+
+/* خروج من لعبة جارية */
+.leave-modal{max-width:420px;text-align:center}.leave-modal h2{margin:0 0 6px}.leave-actions{display:grid;gap:10px;margin-top:18px}
+.leave-actions .danger{border-color:color-mix(in srgb,#ff6b6b 55%,transparent);color:#ff9a9a}
+
+/* شرح اللعبة: أيقونة بلا خلفية + فاصل شفاف */
+svg.rules-icon{flex:none;align-self:center;width:46px;height:46px;padding:0;border-radius:0;background:none;color:var(--accent);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 55%,transparent))}
+.rules-modal:not(.auto-setup):not(.leave-modal) .rules-desc{padding-bottom:14px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 45%,transparent),transparent) 1}
+.rules-skip{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--dim);font-size:13px;cursor:pointer}.rules-skip input{accent-color:var(--accent)}
+
+/* تذييل هادئ: بلا حركة حول الشعار */
+.footer .powered{gap:8px}.footer .powered svg{animation:none}
+.ver-chip{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.03em;padding:3px 10px;border-radius:99px;color:var(--accent-text);background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)}
+.lock-powered{display:flex;justify-content:center;margin-top:18px}.lock-powered .powered{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--dim);direction:ltr}.lock-powered .powered b{color:var(--accent-text)}
+
+/* أبطال البث: أفاتار ولون اسم بنمط شات كيك */
+.champions ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.champions li{position:relative;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;background:color-mix(in srgb,var(--uc) 7%,var(--well));overflow:hidden;isolation:isolate}
+.champions li>i{display:none}
+.champions .rk{font:800 11px ui-monospace,monospace;font-style:normal;width:18px;text-align:center;color:var(--dim)}
+.champions .rank-1 .rk{color:#ffd54a}.champions .rank-2 .rk{color:#cfd8e3}.champions .rank-3 .rk{color:#e0935a}
+.champions .av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:800 14px system-ui,sans-serif;color:#0b0f14;background:var(--uc);box-shadow:0 0 0 2px color-mix(in srgb,var(--uc) 35%,transparent)}
+.champions .rank-1 .av{box-shadow:0 0 0 2px #ffd54a,0 0 14px color-mix(in srgb,#ffd54a 55%,transparent)}
+.champions .nm{flex:1;min-width:0;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 14px system-ui,sans-serif;color:var(--uc)}
+.champions strong{display:inline-flex;align-items:center;gap:4px;font:800 13px ui-monospace,monospace;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--uc) 16%,transparent);color:var(--text)}
+.champions strong svg{color:var(--uc)}
+
+/* آخر النتائج: بطاقات هادئة بلا خطوط فاصلة */
+.pulse-card ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pulse-card ul button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;border-radius:14px;background:var(--well);border:0;text-align:start;transition:background .2s,transform .2s}
+.pulse-card ul button:hover{background:color-mix(in srgb,var(--accent) 10%,var(--well));transform:translateY(-1px)}
+.pulse-card ul .rg{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:var(--accent-text);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pulse-card ul .rt{display:grid;gap:2px;min-width:0;flex:1}
+.pulse-card ul .rt b{font-size:11.5px;color:var(--accent-text)}
+.pulse-card ul .rt bdi{font-size:13px;line-height:1.5;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rules-skip input{appearance:auto;width:16px;height:16px;padding:0;background:none;border:0;min-height:0}
+.rules-modal:not(.auto-setup):not(.leave-modal){gap:10px}.rules-modal:not(.auto-setup):not(.leave-modal) .rules-steps li{padding:8px 12px;font-size:14px}
+.rules-skip input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--accent) 60%,transparent);background:transparent;display:grid;place-items:center;cursor:pointer}
+.rules-skip input:checked{background:var(--accent)}.rules-skip input:checked::after{content:"✓";color:var(--on-accent,#04110d);font-size:12px;font-weight:900;line-height:1}
+.rules-skip input[type=checkbox]{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;background:transparent!important;border:1.5px solid color-mix(in srgb,var(--accent) 60%,transparent)!important;border-radius:6px!important;box-shadow:none!important;flex:none}
+.rules-skip input[type=checkbox]:checked{background:var(--accent)!important}
+.rules-modal:not(.auto-setup):not(.leave-modal){max-height:94dvh}
+.rules-modal:not(.auto-setup):not(.leave-modal) .rules-skip{position:sticky;bottom:48px}
+.rules-modal:not(.auto-setup):not(.leave-modal)>.primary-btn{position:sticky;bottom:0;flex:none}

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS bans (
+  ip TEXT PRIMARY KEY,
+  reason TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER            -- NULL = دائم
+);
+CREATE TABLE IF NOT EXISTS fails (
+  ip TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0,
+  first_at INTEGER NOT NULL
+);

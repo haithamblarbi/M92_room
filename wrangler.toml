@@ -1,0 +1,8 @@
+name = "m92-player"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "m92-bans"
+database_id = "ضع-المعرّف-هنا"   # من أمر: wrangler d1 create m92-bans
